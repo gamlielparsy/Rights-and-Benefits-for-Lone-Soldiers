@@ -71,11 +71,16 @@
     .topic-menu { top:64px; }
     .topic-links { max-height:calc(100dvh - 150px); }
     .topic { scroll-margin-top:72px; }
-    .support-logos { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin:28px auto; }
-    .support-logos a { display:grid; place-items:center; width:108px; height:68px; padding:8px; border-radius:12px; background:white; }
+    .support-logos { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:5px; margin:12px auto; }
+    .support-logos a { display:grid; place-items:center; flex:0 0 54px; height:36px; padding:3px; border-radius:6px; background:white; }
     .support-logos img { width:100%; height:100%; min-height:0; object-fit:contain; }
     @media (max-width:740px) { .topic { scroll-margin-top:124px; } .topic-links { max-height:40dvh; } }
       .updated-date { font-size: .8rem; text-align: center; color: #425b69; }
+    main:has(.home):not(:has(.category:target, .topic:target)) .logo-space { height: 8px; }
+    @media (max-width:600px) {
+      .support-logos { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; padding:3px 2px 5px; }
+      .support-logos a { flex-basis:48px; height:44px; }
+    }
   </style>
 </head>
 <body>
