@@ -9,6 +9,10 @@
     body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; margin: 0; color: #182b37; background: white; font-family: Arial, sans-serif; }
     main { width: min(100% - 40px, 780px); margin: 0 auto; text-align: center; }
     footer { margin-top: auto; padding: 24px 16px 16px; text-align: center; font-size: 0.8125rem; color: #596561; }
+    .hotline { margin: 32px auto; line-height: 1.6; }
+    .hotline h2 { font-size: 1.15rem; margin-bottom: 4px; }
+    .hotline p { margin: 4px 0; }
+    .hotline a { color: #285c50; }
     .logo-space { height: clamp(88px, 18vh, 180px); }
     h1 { margin: 28px 0 36px; font-size: clamp(1.6rem, 4vw, 2.5rem); }
     nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -36,6 +40,12 @@
         <a href="#army">מה שהצבא מציע</a>
         <a href="#organizations">עמותות וארגונים</a>
       </nav>
+      <section class="hotline" aria-labelledby="hotline-heading">
+        <h2 id="hotline-heading">מוקד מרכז הבודדים</h2>
+        <p>זמין <bdi dir="ltr">24/7</bdi> בכל השפות</p>
+        <p>מהארץ: <a href="tel:1111">1111</a>, שלוחה 2</p>
+        <p>לפונים מחו״ל: <a href="tel:+97235691000"><bdi dir="ltr">03-5691000</bdi></a> (בחיוג בינלאומי: <bdi dir="ltr">+972-3-5691000</bdi>)</p>
+      </section>
     </section>
     <section class="category" id="army" tabindex="-1">
       <h1>מה שהצבא מציע</h1>
