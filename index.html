@@ -13,6 +13,7 @@
     h1 { margin: 28px 0 36px; font-size: clamp(1.6rem, 4vw, 2.5rem); }
     nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     nav a { display: grid; place-items: center; min-height: 100px; padding: 20px; border: 1px solid #cfddd7; border-radius: 26px; background: #f4f8f6; color: inherit; font-size: 1.35rem; font-weight: bold; text-decoration: none; }
+    .service-stages { grid-template-columns: repeat(3, 1fr); margin-bottom: 24px; }
     nav a:hover { background: #e8f1ec; }
     a:focus-visible { outline: 3px solid #205f53; outline-offset: 4px; }
     .back { color: #285c50; }
@@ -20,7 +21,7 @@
     .category:target { display: block; }
     main:has(.category:target) .home { display: none; }
     @media (max-width: 600px) {
-      nav { grid-template-columns: 1fr; gap: 12px; }
+      nav, .service-stages { grid-template-columns: 1fr; gap: 12px; }
       nav a { min-height: 80px; }
     }
   </style>
@@ -38,7 +39,24 @@
     </section>
     <section class="category" id="army" tabindex="-1">
       <h1>מה שהצבא מציע</h1>
+      <nav class="service-stages" aria-label="בחירת תקופת השירות">
+        <a href="#before-service">לפני השירות</a>
+        <a href="#during-service">בזמן השירות</a>
+        <a href="#after-service">אחרי השירות</a>
+      </nav>
       <a class="back" href="#home">חזרה לעמוד הראשי</a>
+    </section>
+    <section class="category" id="before-service" tabindex="-1">
+      <h1>לפני השירות</h1>
+      <a class="back" href="#army">חזרה לבחירת תקופת השירות</a>
+    </section>
+    <section class="category" id="during-service" tabindex="-1">
+      <h1>בזמן השירות</h1>
+      <a class="back" href="#army">חזרה לבחירת תקופת השירות</a>
+    </section>
+    <section class="category" id="after-service" tabindex="-1">
+      <h1>אחרי השירות</h1>
+      <a class="back" href="#army">חזרה לבחירת תקופת השירות</a>
     </section>
     <section class="category" id="organizations" tabindex="-1">
       <h1>עמותות וארגונים</h1>
