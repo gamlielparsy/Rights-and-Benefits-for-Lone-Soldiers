@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>זכויות והטבות לחיילים בודדים</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #182b37; background: white; font-family: Arial, sans-serif; }
+    main { width: min(100% - 40px, 780px); margin: 0 auto; text-align: center; }
+    .logo-space { height: clamp(88px, 18vh, 180px); }
+    h1 { margin: 28px 0 36px; font-size: clamp(1.6rem, 4vw, 2.5rem); }
+    nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    nav a { display: grid; place-items: center; min-height: 100px; padding: 20px; border: 1px solid #cfddd7; border-radius: 26px; background: #f4f8f6; color: inherit; font-size: 1.35rem; font-weight: bold; text-decoration: none; }
+    nav a:hover { background: #e8f1ec; }
+    a:focus-visible { outline: 3px solid #205f53; outline-offset: 4px; }
+    .back { color: #285c50; }
+    .category { display: none; }
+    .category:target { display: block; }
+    main:has(.category:target) .home { display: none; }
+    @media (max-width: 600px) {
+      nav { grid-template-columns: 1fr; gap: 12px; }
+      nav a { min-height: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- המקום הזה שמור ללוגו העתידי -->
+    <header class="logo-space"></header>
+    <section class="home" id="home">
+      <h1>זכויות והטבות לחיילים בודדים</h1>
+      <nav aria-label="בחירת קטגוריה">
+        <a href="#army">מה שהצבא מציע</a>
+        <a href="#organizations">עמותות וארגונים</a>
+      </nav>
+    </section>
+    <section class="category" id="army" tabindex="-1">
+      <h1>מה שהצבא מציע</h1>
+      <a class="back" href="#home">חזרה לעמוד הראשי</a>
+    </section>
+    <section class="category" id="organizations" tabindex="-1">
+      <h1>עמותות וארגונים</h1>
+      <a class="back" href="#home">חזרה לעמוד הראשי</a>
+    </section>
+  </main>
+</body>
+</html>
