@@ -14,11 +14,31 @@
     .hotline h2 { font-size: 1.15rem; margin-bottom: 4px; }
     .hotline p { margin: 4px 0; }
     .hotline a { color: #285c50; }
-    .rights { text-align: start; margin: 24px auto; max-width: 680px; line-height: 1.65; }
-    .rights details { border-bottom: 1px solid #cfddd7; padding: 12px 4px; }
-    .rights summary { cursor: pointer; font-weight: bold; }
-    .rights p { margin: 10px 0; }
-    .rights a { color: #285c50; }
+    body { isolation: isolate; }
+    body::before, body::after { content: ""; position: fixed; inset: auto -20vw -19vh; height: 33vh; border-radius: 55% 65% 0 0; transform: rotate(-5deg); background: #cde7f7; z-index: -1; pointer-events: none; }
+    body::after { bottom: -25vh; background: #b7dcef; transform: rotate(5deg); }
+    main:has(.guide:target, .topic:target) { width: min(100% - 32px, 1120px); }
+    main:has(.guide:target, .topic:target) .logo-space { height: 16px; }
+    .guide-layout { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); align-items: start; gap: 24px; text-align: start; }
+    .topic-menu { position: sticky; top: 10px; background: #f5fbff; border: 1px solid #bed9e8; border-radius: 16px; padding: 12px; z-index: 1; }
+    .topic-menu summary { cursor: pointer; font-weight: bold; padding: 6px; }
+    .topic-links { display: grid; gap: 3px; max-height: calc(100dvh - 96px); overflow-y: auto; }
+    .topic-links a { text-decoration: none; color: #264256; border-inline-start: 3px solid transparent; border-radius: 6px; padding: 8px 10px; }
+    .topic-links a:hover { background: #e4f1fb; }
+    .topic-links a[aria-current] { background: #d4ebfa; border-color: #186394; font-weight: bold; }
+    .rights { padding: 0 clamp(18px, 4vw, 44px); border-radius: 16px; background: #fbfdff; line-height: 1.75; }
+    .topic { scroll-margin-top: 16px; padding: 24px 0; }
+    .topic + .topic { border-top: 1px solid #d5e2eb; }
+    .topic:last-child { min-height: 78vh; }
+    .topic h2 { margin: 0; font-size: 1.25rem; }
+    .topic p { margin: 8px 0; }
+    .topic a { color: #18567e; }
+    @media (max-width: 740px) {
+      .guide-layout { grid-template-columns: 1fr; gap: 12px; }
+      .topic-menu { top: 4px; padding: 8px; }
+      .topic-links { max-height: 40dvh; }
+      .topic { scroll-margin-top: 68px; }
+    }
     .logo-space { height: clamp(88px, 18vh, 180px); }
     h1 { margin: 28px 0 36px; font-size: clamp(1.6rem, 4vw, 2.5rem); }
     nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
@@ -28,8 +48,8 @@
     a:focus-visible { outline: 3px solid #205f53; outline-offset: 4px; }
     .back { color: #285c50; }
     .category { display: none; }
-    .category:target { display: block; }
-    main:has(.category:target) .home { display: none; }
+    .category:target, .category:has(.topic:target) { display: block; }
+    main:has(.category:target, .topic:target) .home { display: none; }
     @media (max-width: 600px) {
       nav, .service-stages { grid-template-columns: 1fr; gap: 12px; }
       nav a { min-height: 80px; }
@@ -62,173 +82,224 @@
       </nav>
       <a class="back" href="#home">חזרה לעמוד הראשי</a>
     </section>
-    <section class="category" id="before-service" tabindex="-1">
+    <section class="category guide" id="before-service" tabindex="-1">
       <h1>לפני השירות</h1>
-      <div class="rights">
-        <details>
-          <summary>אין מקום לישון לקראת הגיוס</summary>
-          <p>כבר בשלב המועמדות אפשר לבקש ממדור פרט שיבחן פתרון לינה, לרבות שיבוץ בדירת ״בית חם״. מסרו מתי מסתיים סידור המגורים הנוכחי ובררו מועד כניסה ומקום פנוי.</p>
+      <div class="guide-layout">
+        <details class="topic-menu" open>
+          <summary>נושאים בעמוד</summary>
+          <div class="topic-links" role="navigation" aria-label="נושאים בעמוד">
+            <a href="#before-service-1">אין מקום לישון לקראת הגיוס</a>
+            <a href="#before-service-2">ציוד לקראת הגיוס</a>
+            <a href="#before-service-3">התאמות ליוצאי החברה החרדית</a>
+            <a href="#before-service-4">מענק הסתגלות למשפחה במצוקה כלכלית</a>
+          </div>
+        </details>
+        <div class="rights">
+          <article class="topic" id="before-service-1" tabindex="-1">
+            <h2>אין מקום לישון לקראת הגיוס</h2>
+            <p>כבר בשלב המועמדות אפשר לבקש ממדור פרט שיבחן פתרון לינה, לרבות שיבוץ בדירת ״בית חם״. מסרו מתי מסתיים סידור המגורים הנוכחי ובררו מועד כניסה ומקום פנוי.</p>
           <a href="https://www.idf.il/%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C%D7%99/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99%D7%99%D7%9D/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/%D7%94%D7%98%D7%91%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A8/">למידע נוסף על אין מקום לישון לקראת הגיוס</a>
-        </details>
-        <details>
-          <summary>ציוד לקראת הגיוס</summary>
-          <p>כרטיס הכוכבים הדיגיטלי מאפשר לרכוש ציוד אישי ברשתות שבהסדר. פותחים את המסרון מצה״ל, בודקים יתרה ומציגים את הכרטיס עם תעודה מזהה בקופה. אם חסר ציוד חיוני מעבר לכך, מציינים זאת בריאיון הת״ש.</p>
+          </article>
+          <article class="topic" id="before-service-2" tabindex="-1">
+            <h2>ציוד לקראת הגיוס</h2>
+            <p>כרטיס הכוכבים הדיגיטלי מאפשר לרכוש ציוד אישי ברשתות שבהסדר. פותחים את המסרון מצה״ל, בודקים יתרה ומציגים את הכרטיס עם תעודה מזהה בקופה. אם חסר ציוד חיוני מעבר לכך, מציינים זאת בריאיון הת״ש.</p>
           <a href="https://shavatz.co.il/wp-content/uploads/2018/10/%D7%9E%D7%A6%D7%92%D7%AA-%D7%94%D7%9E%D7%A9%D7%A4%D7%97%D7%94-%D7%94%D7%9E%D7%AA%D7%92%D7%99%D7%99%D7%A1%D7%AA-%D7%A9%D7%9B%D7%91%D7%AA-%D7%99%D7%91.pdf#page=10">למידע נוסף על ציוד לקראת הגיוס</a>
-        </details>
-        <details>
-          <summary>התאמות ליוצאי החברה החרדית</summary>
-          <p>מי שלמדו במוסד חרדי מוכר שנתיים בגילי 14–18 ומבקשים לשרת במסלול כללי יכולים לפנות למיטב לבדיקת התאמה. אפשר לבקש מיון המבוסס על ריאיון אישי, בהתאם לדרישות התפקיד ולתנאי המסלול.</p>
+          </article>
+          <article class="topic" id="before-service-3" tabindex="-1">
+            <h2>התאמות ליוצאי החברה החרדית</h2>
+            <p>מי שלמדו במוסד חרדי מוכר שנתיים בגילי 14–18 ומבקשים לשרת במסלול כללי יכולים לפנות למיטב לבדיקת התאמה. אפשר לבקש מיון המבוסס על ריאיון אישי, בהתאם לדרישות התפקיד ולתנאי המסלול.</p>
           <a href="https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%9C%D7%95%D7%91_%D7%9E%D7%95%D7%AA%D7%90%D7%9D_%D7%91%D7%A6%D7%94%22%D7%9C_%D7%9C%D7%99%D7%95%D7%A6%D7%90%D7%99_%D7%94%D7%97%D7%91%D7%A8%D7%94_%D7%94%D7%97%D7%A8%D7%93%D7%99%D7%AA">למידע נוסף על התאמות ליוצאי החברה החרדית</a>
-        </details>
-        <details>
-          <summary>מענק הסתגלות למשפחה במצוקה כלכלית</summary>
-          <p>מיטב בוחנת הכנסה ביחס להרכב המשפחה. במקרים מאושרים ניתן מענק בשלושת החודשים הראשונים לשירות. פותחים את הבקשה לפני הגיוס דרך מדור פרט ומשלימים את מסמכי ההכנסה שהתבקשו.</p>
+          </article>
+          <article class="topic" id="before-service-4" tabindex="-1">
+            <h2>מענק הסתגלות למשפחה במצוקה כלכלית</h2>
+            <p>מיטב בוחנת הכנסה ביחס להרכב המשפחה. במקרים מאושרים ניתן מענק בשלושת החודשים הראשונים לשירות. פותחים את הבקשה לפני הגיוס דרך מדור פרט ומשלימים את מסמכי ההכנסה שהתבקשו.</p>
           <a href="https://www.mitgaisim.idf.il/media/26181/%D7%97%D7%95%D7%91%D7%A8%D7%AA-%D7%A6%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%99%D7%99%D7%A6%D7%95%D7%90-3423.pdf#page=24">למידע נוסף על מענק הסתגלות למשפחה במצוקה כלכלית</a>
-        </details>
+          </article>
+        </div>
       </div>
       <p><small>המידע נבדק ב־9 בדצמבר 2026</small></p>
       <a class="back" href="#army">חזרה לבחירת תקופת השירות</a>
     </section>
-    <section class="category" id="during-service" tabindex="-1">
+    <section class="category guide" id="during-service" tabindex="-1">
       <h1>בזמן השירות</h1>
-      <div class="rights">
-        <details>
-          <summary>המענק החודשי בתלוש</summary>
-          <p>צה״ל מפרסם תוספת חודשית של 601.20 ₪ למוכרים כבודדים. במערך הלוחם מפורסמת תוספת של 233.70 ₪ ברמת פעילות א׳ או 467.20 ₪ ברמת א׳+. משווים בתלוש את מועד תחילת ההכרה ואת רמת הפעילות. לבירור פונים לת״ש או למרכז הבודדים.</p>
+      <div class="guide-layout">
+        <details class="topic-menu" open>
+          <summary>נושאים בעמוד</summary>
+          <div class="topic-links" role="navigation" aria-label="נושאים בעמוד">
+            <a href="#during-service-1">המענק החודשי בתלוש</a>
+            <a href="#during-service-2">מזון, מוצרי היגיינה ותווי חג</a>
+            <a href="#during-service-3">שכר דירה ואחזקת דירה</a>
+            <a href="#during-service-4">בית החייל, דירה משותפת או קיבוץ</a>
+            <a href="#during-service-5">יום סידורים, מעבר דירה ויציאה לסוף שבוע</a>
+            <a href="#during-service-6">דמי כלכלה בחופשה או במחלה</a>
+            <a href="#during-service-7">מצוקה כספית, היתר עבודה וחופשה כלכלית</a>
+            <a href="#during-service-8">ביקור משפחה מחו״ל או נסיעה לביקור בחו״ל</a>
+            <a href="#during-service-9">טיסה במקרה פטירה בחו״ל</a>
+            <a href="#during-service-10">נישואים במהלך שירות חובה</a>
+            <a href="#during-service-11">טיפולי שיניים ותמיכה נפשית</a>
+            <a href="#during-service-12">סיוע משפטי בעניינים אזרחיים</a>
+            <a href="#during-service-13">שינוי נסיבות במהלך השירות</a>
+            <a href="#during-service-14">לקראת שחרור: הכשרה והשלמת השכלה</a>
+            <a href="#during-service-15">לקראת שחרור: סדנה ומעבר לדיור אזרחי</a>
+          </div>
+        </details>
+        <div class="rights">
+          <article class="topic" id="during-service-1" tabindex="-1">
+            <h2>המענק החודשי בתלוש</h2>
+            <p>צה״ל מפרסם תוספת חודשית של 601.20 ₪ למוכרים כבודדים. במערך הלוחם מפורסמת תוספת של 233.70 ₪ ברמת פעילות א׳ או 467.20 ₪ ברמת א׳+. משווים בתלוש את מועד תחילת ההכרה ואת רמת הפעילות. לבירור פונים לת״ש או למרכז הבודדים.</p>
           <a href="https://www.idf.il/%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C%D7%99/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99%D7%99%D7%9D/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/%D7%94%D7%98%D7%91%D7%95%D7%AA-%D7%9B%D7%9C%D7%9B%D7%9C%D7%99%D7%95%D7%AA-%D7%A7%D7%91%D7%95%D7%A2%D7%95%D7%AA-%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/">למידע נוסף על המענק החודשי בתלוש</a>
-        </details>
-        <details>
-          <summary>מזון, מוצרי היגיינה ותווי חג</summary>
-          <p>לחוגר נטענים 150 ₪ בחודש למימוש ברשתות שבהסדר, בתוקף של 60 יום לכל טעינה. בדירות ״יחד למען החייל״ הזכאות הכוללת היא 400 ₪ בחודש. לפני פסח וראש השנה מבררים בת״ש איך מקבלים ומממשים את תווי החג.</p>
+          </article>
+          <article class="topic" id="during-service-2" tabindex="-1">
+            <h2>מזון, מוצרי היגיינה ותווי חג</h2>
+            <p>לחוגר נטענים 150 ₪ בחודש למימוש ברשתות שבהסדר, בתוקף של 60 יום לכל טעינה. בדירות ״יחד למען החייל״ הזכאות הכוללת היא 400 ₪ בחודש. לפני פסח וראש השנה מבררים בת״ש איך מקבלים ומממשים את תווי החג.</p>
           <a href="https://www.idf.il/%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C%D7%99/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99%D7%99%D7%9D/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/%D7%94%D7%98%D7%91%D7%95%D7%AA-%D7%9B%D7%9C%D7%9B%D7%9C%D7%99%D7%95%D7%AA-%D7%A7%D7%91%D7%95%D7%A2%D7%95%D7%AA-%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/">למידע נוסף על מזון, מוצרי היגיינה ותווי חג</a>
-        </details>
-        <details>
-          <summary>שכר דירה ואחזקת דירה</summary>
-          <p>בשכירות פרטית מגישים לסגל הת״ש חוזה חתום לבדיקת השתתפות בשכירות ובהוצאות אחזקה. למתגוררים ללא תשלום שכירות יש מסלול נפרד להוצאות אחזקה. בקשו פירוט של מועד תחילת התשלום והתקרה החלה על סידור המגורים שלכם.</p>
+          </article>
+          <article class="topic" id="during-service-3" tabindex="-1">
+            <h2>שכר דירה ואחזקת דירה</h2>
+            <p>בשכירות פרטית מגישים לסגל הת״ש חוזה חתום לבדיקת השתתפות בשכירות ובהוצאות אחזקה. למתגוררים ללא תשלום שכירות יש מסלול נפרד להוצאות אחזקה. בקשו פירוט של מועד תחילת התשלום והתקרה החלה על סידור המגורים שלכם.</p>
           <a href="https://www.idf.il/%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C%D7%99/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99%D7%99%D7%9D/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/%D7%94%D7%98%D7%91%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A8/">למידע נוסף על שכר דירה ואחזקת דירה</a>
-        </details>
-        <details>
-          <summary>בית החייל, דירה משותפת או קיבוץ</summary>
-          <p>בית החייל מציע לינה, מזון וכביסה. דירות ״בית חם״ הן דירות משותפות ומרוהטות עם רכז. אפשר לברר גם על מגורים בקיבוץ. פונים לת״ש עם אזור המגורים המבוקש ותאריך הכניסה ובודקים אילו מקומות זמינים.</p>
+          </article>
+          <article class="topic" id="during-service-4" tabindex="-1">
+            <h2>בית החייל, דירה משותפת או קיבוץ</h2>
+            <p>בית החייל מציע לינה, מזון וכביסה. דירות ״בית חם״ הן דירות משותפות ומרוהטות עם רכז. אפשר לברר גם על מגורים בקיבוץ. פונים לת״ש עם אזור המגורים המבוקש ותאריך הכניסה ובודקים אילו מקומות זמינים.</p>
           <a href="https://www.idf.il/%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C%D7%99/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99%D7%99%D7%9D/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/%D7%94%D7%98%D7%91%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A8/">למידע נוסף על בית החייל, דירה משותפת או קיבוץ</a>
-        </details>
-        <details>
-          <summary>יום סידורים, מעבר דירה ויציאה לסוף שבוע</summary>
-          <p>מתאמים עם המפקד יום סידורים לפחות אחת לחודשיים, ובהכשרה ראשונית אחת לחודש. היום על חשבון המערכת וביום שאינו שישי או ערב חג. במעבר דירה ניתן לבקש שני ימי מיוחדת אישית. ביציאה לסוף שבוע או לחג יש לתכנן הגעה הביתה עד 12:00 לפי הפקודה.</p>
+          </article>
+          <article class="topic" id="during-service-5" tabindex="-1">
+            <h2>יום סידורים, מעבר דירה ויציאה לסוף שבוע</h2>
+            <p>מתאמים עם המפקד יום סידורים לפחות אחת לחודשיים, ובהכשרה ראשונית אחת לחודש. היום על חשבון המערכת וביום שאינו שישי או ערב חג. במעבר דירה ניתן לבקש שני ימי מיוחדת אישית. ביציאה לסוף שבוע או לחג יש לתכנן הגעה הביתה עד 12:00 לפי הפקודה.</p>
           <a href="https://m.www.idf.il/media/rqyjrko0/%D7%A4%D7%9E-350808-%D7%9E%D7%A2%D7%95%D7%93%D7%9B%D7%A0%D7%AA-%D7%A4%D7%91%D7%A8%D7%95%D7%90%D7%A8-2021.pdf#page=3">למידע נוסף על יום סידורים, מעבר דירה ויציאה לסוף שבוע</a>
-        </details>
-        <details>
-          <summary>דמי כלכלה בחופשה או במחלה</summary>
-          <p>בחופשה מיוחדת כלכלית צה״ל מפרסם 22 ₪ ליום. בחופשת מחלה בבית של שלושה ימים לפחות מפורסמים 28 ₪ ליום, למעט דיירי בית החייל. מעבירים את טופסי המחלה למשרד משאבי האנוש ובודקים את התשלום בתלוש.</p>
+          </article>
+          <article class="topic" id="during-service-6" tabindex="-1">
+            <h2>דמי כלכלה בחופשה או במחלה</h2>
+            <p>בחופשה מיוחדת כלכלית צה״ל מפרסם 22 ₪ ליום. בחופשת מחלה בבית של שלושה ימים לפחות מפורסמים 28 ₪ ליום, למעט דיירי בית החייל. מעבירים את טופסי המחלה למשרד משאבי האנוש ובודקים את התשלום בתלוש.</p>
           <a href="https://www.idf.il/%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C%D7%99/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99%D7%99%D7%9D/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/%D7%94%D7%98%D7%91%D7%95%D7%AA-%D7%A0%D7%9C%D7%95%D7%95%D7%AA-%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/">למידע נוסף על דמי כלכלה בחופשה או במחלה</a>
-        </details>
-        <details>
-          <summary>מצוקה כספית, היתר עבודה וחופשה כלכלית</summary>
-          <p>אפשר לבקש ממש״קית ת״ש מענק להוצאה חריגה, הלוואה, תווי קנייה נוספים, היתר עבודה או חופשה מיוחדת לעבודה. מתארים את ההוצאה ואת הדחיפות ומצרפים אסמכתאות לפי דרישת הסגל. מתחילים לעבוד לאחר אישור היתר העבודה.</p>
+          </article>
+          <article class="topic" id="during-service-7" tabindex="-1">
+            <h2>מצוקה כספית, היתר עבודה וחופשה כלכלית</h2>
+            <p>אפשר לבקש ממש״קית ת״ש מענק להוצאה חריגה, הלוואה, תווי קנייה נוספים, היתר עבודה או חופשה מיוחדת לעבודה. מתארים את ההוצאה ואת הדחיפות ומצרפים אסמכתאות לפי דרישת הסגל. מתחילים לעבוד לאחר אישור היתר העבודה.</p>
           <a href="https://www.idf.il/%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C%D7%99/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99%D7%99%D7%9D/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/%D7%94%D7%98%D7%91%D7%95%D7%AA-%D7%A0%D7%9C%D7%95%D7%95%D7%AA-%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/">למידע נוסף על מצוקה כספית, היתר עבודה וחופשה כלכלית</a>
-        </details>
-        <details>
-          <summary>ביקור משפחה מחו״ל או נסיעה לביקור בחו״ל</summary>
-          <p>אם הורה מגיע מחו״ל לביקור, מתאמים חופשה עם המפקד לפי שלב השירות. לביקור קרוב מדרגה ראשונה בחו״ל ניתן לבקש עד 30 ימים בשנת שירות. מימון כרטיס טיסה נבחן בנפרד לפי סיווג ההכרה, הוותק וסוג השירות. פונים לת״ש לפני הזמנה.</p>
+          </article>
+          <article class="topic" id="during-service-8" tabindex="-1">
+            <h2>ביקור משפחה מחו״ל או נסיעה לביקור בחו״ל</h2>
+            <p>אם הורה מגיע מחו״ל לביקור, מתאמים חופשה עם המפקד לפי שלב השירות. לביקור קרוב מדרגה ראשונה בחו״ל ניתן לבקש עד 30 ימים בשנת שירות. מימון כרטיס טיסה נבחן בנפרד לפי סיווג ההכרה, הוותק וסוג השירות. פונים לת״ש לפני הזמנה.</p>
           <a href="https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%90%D7%AA%D7%A8-%D7%94%D7%A4%D7%A7%D7%95%D7%93%D7%95%D7%AA/%D7%A4%D7%A7%D7%95%D7%93%D7%95%D7%AA-%D7%9E%D7%98%D7%9B-%D7%9C/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-35/%D7%A1%D7%A2%D7%93-%D7%94%D7%A0%D7%97%D7%95%D7%AA-%D7%9B%D7%A1%D7%A4%D7%99%D7%95%D7%AA-%D7%A9%D7%95%D7%A0%D7%95%D7%AA-08/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D-%D7%A2%D7%A7%D7%A8%D7%95%D7%A0%D7%95%D7%AA-%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%91%D7%94-350808/">למידע נוסף על ביקור משפחה מחו״ל או נסיעה לביקור בחו״ל</a>
-        </details>
-        <details>
-          <summary>טיסה במקרה פטירה בחו״ל</summary>
-          <p>אם קרוב משפחה מדרגה ראשונה נפטר בחו״ל, פונים מיד לסגל הת״ש או למרכז הבודדים לבדיקת טיסה במימון משרד הביטחון ולתיאום החופשה.</p>
+          </article>
+          <article class="topic" id="during-service-9" tabindex="-1">
+            <h2>טיסה במקרה פטירה בחו״ל</h2>
+            <p>אם קרוב משפחה מדרגה ראשונה נפטר בחו״ל, פונים מיד לסגל הת״ש או למרכז הבודדים לבדיקת טיסה במימון משרד הביטחון ולתיאום החופשה.</p>
           <a href="https://www.idf.il/%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C%D7%99/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99%D7%99%D7%9D/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/%D7%94%D7%98%D7%91%D7%95%D7%AA-%D7%A0%D7%9C%D7%95%D7%95%D7%AA-%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/">למידע נוסף על טיסה במקרה פטירה בחו״ל</a>
-        </details>
-        <details>
-          <summary>נישואים במהלך שירות חובה</summary>
-          <p>חיילים בודדים שנישאו בשירות יכולים לקבל מענק נישואים חד־פעמי ותקופת התארגנות של שלושה חודשים עם המשך הטבות הבודד. מעדכנים את סגל הת״ש ומבררים כיצד מועד השחרור משפיע על הזכאות בהמשך.</p>
+          </article>
+          <article class="topic" id="during-service-10" tabindex="-1">
+            <h2>נישואים במהלך שירות חובה</h2>
+            <p>חיילים בודדים שנישאו בשירות יכולים לקבל מענק נישואים חד־פעמי ותקופת התארגנות של שלושה חודשים עם המשך הטבות הבודד. מעדכנים את סגל הת״ש ומבררים כיצד מועד השחרור משפיע על הזכאות בהמשך.</p>
           <a href="https://www.idf.il/%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C%D7%99/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99%D7%99%D7%9D/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/%D7%94%D7%98%D7%91%D7%95%D7%AA-%D7%9B%D7%9C%D7%9B%D7%9C%D7%99%D7%95%D7%AA-%D7%A7%D7%91%D7%95%D7%A2%D7%95%D7%AA-%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/">למידע נוסף על נישואים במהלך שירות חובה</a>
-        </details>
-        <details>
-          <summary>טיפולי שיניים ותמיכה נפשית</summary>
-          <p>לקבלת טיפול שיניים פונים למרפאה הצבאית להערכת הצורך ולהנחיות לגבי טיפול משקם במסגרת הזכאות. לקבלת פגישה עם גורם בריאות הנפש אפשר לפנות למפקד או למרפאת היחידה.</p>
+          </article>
+          <article class="topic" id="during-service-11" tabindex="-1">
+            <h2>טיפולי שיניים ותמיכה נפשית</h2>
+            <p>לקבלת טיפול שיניים פונים למרפאה הצבאית להערכת הצורך ולהנחיות לגבי טיפול משקם במסגרת הזכאות. לקבלת פגישה עם גורם בריאות הנפש אפשר לפנות למפקד או למרפאת היחידה.</p>
           <a href="https://www.idf.il/%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C%D7%99/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%99%D7%99%D7%97%D7%95%D7%93%D7%99%D7%99%D7%9D/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/%D7%94%D7%98%D7%91%D7%95%D7%AA-%D7%A0%D7%9C%D7%95%D7%95%D7%AA-%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D/">למידע נוסף על טיפולי שיניים ותמיכה נפשית</a>
-        </details>
-        <details>
-          <summary>סיוע משפטי בעניינים אזרחיים</summary>
-          <p>בסכסוך שכירות, בעיית שכר או עניין אזרחי אחר אפשר לבקש דרך מש״קית ת״ש הפניה לסיוע המשפטי של משרד המשפטים. מצרפים חוזה, תלוש או מסמך הקשור לעניין. ייעוץ וייצוג נבחנים לפי תנאי השירות המשפטי.</p>
+          </article>
+          <article class="topic" id="during-service-12" tabindex="-1">
+            <h2>סיוע משפטי בעניינים אזרחיים</h2>
+            <p>בסכסוך שכירות, בעיית שכר או עניין אזרחי אחר אפשר לבקש דרך מש״קית ת״ש הפניה לסיוע המשפטי של משרד המשפטים. מצרפים חוזה, תלוש או מסמך הקשור לעניין. ייעוץ וייצוג נבחנים לפי תנאי השירות המשפטי.</p>
           <a href="https://www.kolzchut.org.il/he/%D7%A1%D7%99%D7%95%D7%A2_%D7%9E%D7%A9%D7%A4%D7%98%D7%99_%D7%97%D7%99%D7%A0%D7%9D_%D7%9C%D7%97%D7%99%D7%99%D7%9C%D7%99_%D7%A6%D7%94%22%D7%9C_%D7%9E%D7%98%D7%A2%D7%9D_%D7%9E%D7%A9%D7%A8%D7%93_%D7%94%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%9D">למידע נוסף על סיוע משפטי בעניינים אזרחיים</a>
-        </details>
-        <details>
-          <summary>שינוי נסיבות במהלך השירות</summary>
-          <p>אפשר לפתוח בקשה גם באמצע השירות אם התמיכה בבית נפסקה. מי שכבר הוכרו מדווחים לת״ש בתוך 14 יום על שינוי בנסיבות ההכרה. אם ההכרה מוגבלת בזמן, בודקים מתי לחדש אותה ומצטיידים במסמכים מעודכנים.</p>
+          </article>
+          <article class="topic" id="during-service-13" tabindex="-1">
+            <h2>שינוי נסיבות במהלך השירות</h2>
+            <p>אפשר לפתוח בקשה גם באמצע השירות אם התמיכה בבית נפסקה. מי שכבר הוכרו מדווחים לת״ש בתוך 14 יום על שינוי בנסיבות ההכרה. אם ההכרה מוגבלת בזמן, בודקים מתי לחדש אותה ומצטיידים במסמכים מעודכנים.</p>
           <a href="https://www.idf.il/%D7%90%D7%AA%D7%A8%D7%99-%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA/%D7%90%D7%AA%D7%A8-%D7%94%D7%A4%D7%A7%D7%95%D7%93%D7%95%D7%AA/%D7%A4%D7%A7%D7%95%D7%93%D7%95%D7%AA-%D7%9E%D7%98%D7%9B-%D7%9C/%D7%AA%D7%A0%D7%90%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-35/%D7%A1%D7%A2%D7%93-%D7%94%D7%A0%D7%97%D7%95%D7%AA-%D7%9B%D7%A1%D7%A4%D7%99%D7%95%D7%AA-%D7%A9%D7%95%D7%A0%D7%95%D7%AA-08/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D-%D7%A2%D7%A7%D7%A8%D7%95%D7%A0%D7%95%D7%AA-%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA-%D7%95%D7%A0%D7%94%D7%9C%D7%99%D7%9D-%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%97%D7%95%D7%91%D7%94-350808/">למידע נוסף על שינוי נסיבות במהלך השירות</a>
-        </details>
-        <details>
-          <summary>לקראת שחרור: הכשרה והשלמת השכלה</summary>
-          <p>ליוצאי החברה החרדית הזכאים למסלול המותאם יש אפשרות לבדיקת מכינה או הכשרה במסגרת מעו״ף בשמונת החודשים האחרונים. פונים למשאבי אנוש לבדיקת הסיווג והמחזור, ומבררים גם התאמה ל״מקצוע לחיים״.</p>
+          </article>
+          <article class="topic" id="during-service-14" tabindex="-1">
+            <h2>לקראת שחרור: הכשרה והשלמת השכלה</h2>
+            <p>ליוצאי החברה החרדית הזכאים למסלול המותאם יש אפשרות לבדיקת מכינה או הכשרה במסגרת מעו״ף בשמונת החודשים האחרונים. פונים למשאבי אנוש לבדיקת הסיווג והמחזור, ומבררים גם התאמה ל״מקצוע לחיים״.</p>
           <a href="https://www.kolzchut.org.il/he/%D7%A9%D7%99%D7%9C%D7%95%D7%91_%D7%9E%D7%95%D7%AA%D7%90%D7%9D_%D7%91%D7%A6%D7%94%22%D7%9C_%D7%9C%D7%99%D7%95%D7%A6%D7%90%D7%99_%D7%94%D7%97%D7%91%D7%A8%D7%94_%D7%94%D7%97%D7%A8%D7%93%D7%99%D7%AA">למידע נוסף על לקראת שחרור: הכשרה והשלמת השכלה</a>
-        </details>
-        <details>
-          <summary>לקראת שחרור: סדנה ומעבר לדיור אזרחי</summary>
-          <p>בקשו מסגל הת״ש ריאיון לפני השחרור, אישור על ההכרה כחייל בודד ותאריך פינוי לדיור הצבאי. לסדנת הכנה לאזרחות ולבירור מועדים פונים למשאבי אנוש או למנהלת ״שער לעתיד״ בוואטסאפ 03-7374789.</p>
+          </article>
+          <article class="topic" id="during-service-15" tabindex="-1">
+            <h2>לקראת שחרור: סדנה ומעבר לדיור אזרחי</h2>
+            <p>בקשו מסגל הת״ש ריאיון לפני השחרור, אישור על ההכרה כחייל בודד ותאריך פינוי לדיור הצבאי. לסדנת הכנה לאזרחות ולבירור מועדים פונים למשאבי אנוש או למנהלת ״שער לעתיד״ בוואטסאפ 03-7374789.</p>
           <a href="https://m.www.idf.il/%D7%94%D7%A9%D7%99%D7%A8%D7%95%D7%AA-%D7%A9%D7%9C%D7%99/%D7%A9%D7%90%D7%9C%D7%95%D7%AA-%D7%A0%D7%A4%D7%95%D7%A6%D7%95%D7%AA/">למידע נוסף על לקראת שחרור: סדנה ומעבר לדיור אזרחי</a>
-        </details>
+          </article>
+        </div>
       </div>
       <p><small>המידע נבדק ב־9 בדצמבר 2026</small></p>
       <a class="back" href="#army">חזרה לבחירת תקופת השירות</a>
     </section>
-    <section class="category" id="after-service" tabindex="-1">
+    <section class="category guide" id="after-service" tabindex="-1">
       <h1>אחרי השירות</h1>
-      <div class="rights">
-        <details>
-          <summary>מענק שחרור ומקדמה לחיילים בודדים</summary>
-          <p>מענק השחרור מיועד לכל שימוש ומחושב לפי סוג השירות ומשכו. המענק מועבר בתוך 60 יום לחשבון ששימש בשירות. לבודדים מפורסמת מקדמה בתוך 14–30 יום, על חשבון אותו מענק. בודקים את הסכום באזור האישי ואת פרטי החשבון.</p>
+      <div class="guide-layout">
+        <details class="topic-menu" open>
+          <summary>נושאים בעמוד</summary>
+          <div class="topic-links" role="navigation" aria-label="נושאים בעמוד">
+            <a href="#after-service-1">מענק שחרור ומקדמה לחיילים בודדים</a>
+            <a href="#after-service-2">פיקדון אישי</a>
+            <a href="#after-service-3">שכר דירה בשנה הראשונה</a>
+            <a href="#after-service-4">לינה זמנית בבית החייל</a>
+            <a href="#after-service-5">קורס הכנה לפסיכומטרי</a>
+            <a href="#after-service-6">דמי הרשמה לבחינה הפסיכומטרית</a>
+            <a href="#after-service-7">מכינה קדם־אקדמית ושיפור בגרויות</a>
+            <a href="#after-service-8">מלגת ממדים ללימודים</a>
+            <a href="#after-service-9">לימודי הנדסאים וטכנאים</a>
+            <a href="#after-service-10">מלגת פריפריה לשנה הראשונה</a>
+            <a href="#after-service-11">ייעוץ ללימודים ולעבודה ובוגרי החינוך החרדי</a>
+          </div>
+        </details>
+        <div class="rights">
+          <article class="topic" id="after-service-1" tabindex="-1">
+            <h2>מענק שחרור ומקדמה לחיילים בודדים</h2>
+            <p>מענק השחרור מיועד לכל שימוש ומחושב לפי סוג השירות ומשכו. המענק מועבר בתוך 60 יום לחשבון ששימש בשירות. לבודדים מפורסמת מקדמה בתוך 14–30 יום, על חשבון אותו מענק. בודקים את הסכום באזור האישי ואת פרטי החשבון.</p>
           <a href="https://www.hachvana.mod.gov.il/GrantAndDeposit/Pages/Grant.aspx">למידע נוסף על מענק שחרור ומקדמה לחיילים בודדים</a>
-        </details>
-        <details>
-          <summary>פיקדון אישי</summary>
-          <p>מהיום ה־14 לשחרור ובחמש השנים הראשונות ניתן להשתמש בפיקדון ללימודים, הכשרה מקצועית, נהיגה, עסק, נישואים או רכישת דירה או קרקע לבניית בית. בוחרים את המטרה באתר האגף ובודקים את תנאי המימוש לפני תשלום.</p>
+          </article>
+          <article class="topic" id="after-service-2" tabindex="-1">
+            <h2>פיקדון אישי</h2>
+            <p>מהיום ה־14 לשחרור ובחמש השנים הראשונות ניתן להשתמש בפיקדון ללימודים, הכשרה מקצועית, נהיגה, עסק, נישואים או רכישת דירה או קרקע לבניית בית. בוחרים את המטרה באתר האגף ובודקים את תנאי המימוש לפני תשלום.</p>
           <a href="https://www.hachvana.mod.gov.il/GrantAndDeposit/DepositUpTo5/Pages/default.aspx">למידע נוסף על פיקדון אישי</a>
-        </details>
-        <details>
-          <summary>שכר דירה בשנה הראשונה</summary>
-          <p>למשוחררים שהוכרו כבודדים: מנובמבר 2026 התקרה היא 1,200 ₪ לחודש ועד 14,400 ₪ ל־12 חודשים, לפי השכירות ששולמה בפועל. מגישים באזור האישי את ההצהרה הנדרשת. הסיוע מחולק לשתי פעימות. לבקשה השנייה יש לפנות עד ארבעה חודשים מסיום התקופה הראשונה. למי שכבר קיבלו סיוע ב־2026 כדאי לבדוק גם השלמה רטרואקטיבית.</p>
+          </article>
+          <article class="topic" id="after-service-3" tabindex="-1">
+            <h2>שכר דירה בשנה הראשונה</h2>
+            <p>למשוחררים שהוכרו כבודדים: מנובמבר 2026 התקרה היא 1,200 ₪ לחודש ועד 14,400 ₪ ל־12 חודשים, לפי השכירות ששולמה בפועל. מגישים באזור האישי את ההצהרה הנדרשת. הסיוע מחולק לשתי פעימות. לבקשה השנייה יש לפנות עד ארבעה חודשים מסיום התקופה הראשונה. למי שכבר קיבלו סיוע ב־2026 כדאי לבדוק גם השלמה רטרואקטיבית.</p>
           <a href="https://www.hachvana.mod.gov.il/ExtraBenefits/SingleSolders/Pages/Rent.aspx">למידע נוסף על שכר דירה בשנה הראשונה</a>
-        </details>
-        <details>
-          <summary>לינה זמנית בבית החייל</summary>
-          <p>מי שהוכרו כבודדים וזקוקים לפתרון זמני יכולים להגיש בקשה בתוך חצי שנה מהשחרור, גם להמשך שהות קיימת. התקופה היא עד שלושה חודשים, לפי אישור וזמינות. באזור האישי בוחרים בבקשת הלנה בבית החייל ועוקבים אחר האישור בדוא״ל.</p>
+          </article>
+          <article class="topic" id="after-service-4" tabindex="-1">
+            <h2>לינה זמנית בבית החייל</h2>
+            <p>מי שהוכרו כבודדים וזקוקים לפתרון זמני יכולים להגיש בקשה בתוך חצי שנה מהשחרור, גם להמשך שהות קיימת. התקופה היא עד שלושה חודשים, לפי אישור וזמינות. באזור האישי בוחרים בבקשת הלנה בבית החייל ועוקבים אחר האישור בדוא״ל.</p>
           <a href="https://www.hachvana.mod.gov.il/ExtraBenefits/SingleSolders/Pages/sleepingArraingment.aspx">למידע נוסף על לינה זמנית בבית החייל</a>
-        </details>
-        <details>
-          <summary>קורס הכנה לפסיכומטרי</summary>
-          <p>עד חמש שנים מהשחרור אפשר לקבל החזר חד־פעמי של עד 1,500 ₪ לקורס במוסד מוכר. מעלים לאזור האישי קבלה מתאריך שאחרי השחרור ובה שם מלא, מספר זהות וציון מפורש של קורס פסיכומטרי.</p>
+          </article>
+          <article class="topic" id="after-service-5" tabindex="-1">
+            <h2>קורס הכנה לפסיכומטרי</h2>
+            <p>עד חמש שנים מהשחרור אפשר לקבל החזר חד־פעמי של עד 1,500 ₪ לקורס במוסד מוכר. מעלים לאזור האישי קבלה מתאריך שאחרי השחרור ובה שם מלא, מספר זהות וציון מפורש של קורס פסיכומטרי.</p>
           <a href="https://www.hachvana.mod.gov.il/ExtraBenefits/SingleSolders/Pages/PsichometriCourse.aspx">למידע נוסף על קורס הכנה לפסיכומטרי</a>
-        </details>
-        <details>
-          <summary>דמי הרשמה לבחינה הפסיכומטרית</summary>
-          <p>גם בלימוד עצמי אפשר לקבל החזר מלא חד־פעמי על ההרשמה לבחינה, עד חמש שנים מהשחרור ובתנאי שנרשמתם לאחריו. מגישים בקשה נפרדת עם אישור הרשמה ותשלום מהמרכז הארצי ואישור בעלות בחשבון בנק.</p>
+          </article>
+          <article class="topic" id="after-service-6" tabindex="-1">
+            <h2>דמי הרשמה לבחינה הפסיכומטרית</h2>
+            <p>גם בלימוד עצמי אפשר לקבל החזר מלא חד־פעמי על ההרשמה לבחינה, עד חמש שנים מהשחרור ובתנאי שנרשמתם לאחריו. מגישים בקשה נפרדת עם אישור הרשמה ותשלום מהמרכז הארצי ואישור בעלות בחשבון בנק.</p>
           <a href="https://www.hachvana.mod.gov.il/ExtraBenefits/SingleSolders/Pages/PsichometriExam.aspx">למידע נוסף על דמי הרשמה לבחינה הפסיכומטרית</a>
-        </details>
-        <details>
-          <summary>מכינה קדם־אקדמית ושיפור בגרויות</summary>
-          <p>לבודדים משוחררים מוצעים מימון לימודים ודמי קיום מוגדלים במכינות שבהסדר. פונים למכינה המבוקשת, מציגים את הזכאות ומבררים אילו מסמכים נדרשים ומהם תנאי הנוכחות לקבלת התשלום.</p>
+          </article>
+          <article class="topic" id="after-service-7" tabindex="-1">
+            <h2>מכינה קדם־אקדמית ושיפור בגרויות</h2>
+            <p>לבודדים משוחררים מוצעים מימון לימודים ודמי קיום מוגדלים במכינות שבהסדר. פונים למכינה המבוקשת, מציגים את הזכאות ומבררים אילו מסמכים נדרשים ומהם תנאי הנוכחות לקבלת התשלום.</p>
           <a href="https://www.hachvana.mod.gov.il/ExtraBenefits/SingleSolders/Pages/preparatory-lone-soldiers.aspx">למידע נוסף על מכינה קדם־אקדמית ושיפור בגרויות</a>
-        </details>
-        <details>
-          <summary>מלגת ממדים ללימודים</summary>
-          <p>חיילים בודדים הם אחת מאוכלוסיות הזכאות, בכפוף לתנאי השירות והשחרור. הסיוע מחושב לפי שכר לימוד אוניברסיטאי. בכל שנת לימודים בודקים את חלון ההגשה ומצרפים באזור האישי אישור לימודים ופירוט תשלומים מהמוסד.</p>
+          </article>
+          <article class="topic" id="after-service-8" tabindex="-1">
+            <h2>מלגת ממדים ללימודים</h2>
+            <p>חיילים בודדים הם אחת מאוכלוסיות הזכאות, בכפוף לתנאי השירות והשחרור. הסיוע מחושב לפי שכר לימוד אוניברסיטאי. בכל שנת לימודים בודקים את חלון ההגשה ומצרפים באזור האישי אישור לימודים ופירוט תשלומים מהמוסד.</p>
           <a href="https://www.hachvana.mod.gov.il/MainEducation/HachvanaScholarship/Pages/UniformToStudies.aspx">למידע נוסף על מלגת ממדים ללימודים</a>
-        </details>
-        <details>
-          <summary>לימודי הנדסאים וטכנאים</summary>
-          <p>במסלולים מוכרים יש השתתפות של 90% משכר הלימוד המתוקצב לפי תעריף מה״ט. לפני ההרשמה בודקים עם המכללה שהמסלול ושנת הלימודים נכללים ומה נותר לתשלום. המכללה מנחה בהגשת הבקשה.</p>
+          </article>
+          <article class="topic" id="after-service-9" tabindex="-1">
+            <h2>לימודי הנדסאים וטכנאים</h2>
+            <p>במסלולים מוכרים יש השתתפות של 90% משכר הלימוד המתוקצב לפי תעריף מה״ט. לפני ההרשמה בודקים עם המכללה שהמסלול ושנת הלימודים נכללים ומה נותר לתשלום. המכללה מנחה בהגשת הבקשה.</p>
           <a href="https://www.hachvana.mod.gov.il/ExtraBenefits/OrphenSoldiers/Pages/PrcticalEngineer.aspx">למידע נוסף על לימודי הנדסאים וטכנאים</a>
-        </details>
-        <details>
-          <summary>מלגת פריפריה לשנה הראשונה</summary>
-          <p>במסלול ייעוד 44 המיקום של מוסד הלימודים קובע את הזכאות. מי שמתחילים תואר ראשון בודקים אם הקמפוס מופיע ברשימה, את תנאי השירות ואת השילוב עם מלגות נוספות לפי כללי שנת הלימודים.</p>
+          </article>
+          <article class="topic" id="after-service-10" tabindex="-1">
+            <h2>מלגת פריפריה לשנה הראשונה</h2>
+            <p>במסלול ייעוד 44 המיקום של מוסד הלימודים קובע את הזכאות. מי שמתחילים תואר ראשון בודקים אם הקמפוס מופיע ברשימה, את תנאי השירות ואת השילוב עם מלגות נוספות לפי כללי שנת הלימודים.</p>
           <a href="https://www.hachvana.mod.gov.il/MainEducation/HachvanaScholarship/Pages/Perypheria44.aspx">למידע נוסף על מלגת פריפריה לשנה הראשונה</a>
-        </details>
-        <details>
-          <summary>ייעוץ ללימודים ולעבודה ובוגרי החינוך החרדי</summary>
-          <p>האגף לחיילים משוחררים ומילואים מרכז מסלולי הכשרה, מכינות והכוון לבוגרי החברה החרדית. אפשר לקבוע ייעוץ לבחירת מקצוע ולבדוק מסלולים לפי הרקע הלימודי, תאריך השחרור ותנאי הקבלה.</p>
+          </article>
+          <article class="topic" id="after-service-11" tabindex="-1">
+            <h2>ייעוץ ללימודים ולעבודה ובוגרי החינוך החרדי</h2>
+            <p>האגף לחיילים משוחררים ומילואים מרכז מסלולי הכשרה, מכינות והכוון לבוגרי החברה החרדית. אפשר לקבוע ייעוץ לבחירת מקצוע ולבדוק מסלולים לפי הרקע הלימודי, תאריך השחרור ותנאי הקבלה.</p>
           <a href="https://www.hachvana.mod.gov.il/haredim/Pages/default.aspx">למידע נוסף על ייעוץ ללימודים ולעבודה ובוגרי החינוך החרדי</a>
-        </details>
+          </article>
+        </div>
       </div>
       <p><small>המידע נבדק ב־9 בדצמבר 2026</small></p>
       <a class="back" href="#army">חזרה לבחירת תקופת השירות</a>
@@ -239,5 +310,46 @@
     </section>
   </main>
   <footer>פותח על ידי גמליאל פרסי</footer>
+  <script>
+    const mobile = matchMedia('(max-width: 740px)');
+    const menus = document.querySelectorAll('.topic-menu');
+    function fitMenus() {
+      menus.forEach(menu => { menu.open = !mobile.matches; });
+    }
+    fitMenus();
+    mobile.addEventListener('change', fitMenus);
+    menus.forEach(menu => menu.addEventListener('click', event => {
+      if (mobile.matches && event.target.closest('a')) menu.open = false;
+    }));
+
+    function highlightTopic() {
+      const guide = document.querySelector('.guide:target, .guide:has(.topic:target)');
+      if (!guide) return;
+      const topics = [...guide.querySelectorAll('.topic')];
+      const line = mobile.matches ? 84 : 40;
+      let index = 0;
+      while (index + 1 < topics.length && topics[index + 1].getBoundingClientRect().top <= line) index++;
+      if (window.scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) index = topics.length - 1;
+      const list = guide.querySelector('.topic-links');
+      const active = list.children[index];
+      if (active.hasAttribute('aria-current')) return;
+      list.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      active.setAttribute('aria-current', 'location');
+      const box = list.getBoundingClientRect();
+      const row = active.getBoundingClientRect();
+      if (row.top < box.top) list.scrollTop += row.top - box.top;
+      if (row.bottom > box.bottom) list.scrollTop += row.bottom - box.bottom;
+    }
+    let scheduled = false;
+    function scheduleHighlight() {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => { scheduled = false; highlightTopic(); });
+    }
+    for (const name of ['load', 'hashchange', 'resize', 'scroll']) {
+      window.addEventListener(name, scheduleHighlight, { passive: true });
+    }
+    scheduleHighlight();
+  </script>
 </body>
 </html>
