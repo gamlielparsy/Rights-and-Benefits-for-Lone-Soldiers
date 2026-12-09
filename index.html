@@ -81,6 +81,9 @@
       .support-logos { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; padding:3px 2px 5px; }
       .support-logos a { flex-basis:48px; height:44px; }
     }
+    .org-directory { margin: 0 auto 24px; gap: 10px; }
+    .org-directory a { display: grid; grid-template-columns: 54px 1fr; align-items: center; justify-items: start; gap: 14px; min-height: 66px; padding: 10px 16px; text-align: start; font-size: 1rem; border-radius: 15px; }
+    .org-directory img { width: 54px; height: 42px; object-fit: contain; }
   </style>
 </head>
 <body>
@@ -607,11 +610,25 @@
     </section>
     <section class="category" id="organizations" tabindex="-1">
       <h1>עמותות וארגונים</h1>
+      <nav class="org-directory" aria-label="אתרי העמותות והארגונים"></nav>
       <a class="back" href="#home">חזרה לעמוד הראשי</a>
     </section>
   </main>
   <footer>פותח על ידי גמליאל פרסי</footer>
   <script>
+    const orgDirectory = document.querySelector('.org-directory');
+    const publicBodies = new Set(['צה״ל', 'משרד הביטחון']);
+    for (const logoLink of document.querySelectorAll('.support-logos a')) {
+      const name = logoLink.getAttribute('aria-label');
+      if (publicBodies.has(name)) continue;
+      const link = logoLink.cloneNode(true);
+      link.removeAttribute('aria-label');
+      link.querySelector('img').alt = '';
+      const label = document.createElement('span');
+      label.textContent = name;
+      link.append(label);
+      orgDirectory.append(link);
+    }
     const backControl = document.querySelector('.back-control');
     const pageTrail = [];
     function currentPage() {
